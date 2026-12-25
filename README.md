@@ -2,6 +2,8 @@
 
 Projet final de machine learning, groupe 13. À partir des habitudes d'un étudiant (temps passé sur les réseaux, sommeil, activité physique…), on prédit son niveau d'addiction : **faible**, **modéré** ou **élevé** (classification).
 
+Application en ligne : https://mlptoject.streamlit.app
+
 ## Contenu
 
 - `projet_ml_groupe13.ipynb` : le notebook du projet, de la problématique à la conclusion
