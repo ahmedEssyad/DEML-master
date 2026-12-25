@@ -9,7 +9,6 @@ RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "src"))
 from preparation import CAT, CLASSES, NUM
 
-GENRES = {"Femme": "female", "Homme": "male"}
 PLATEFORMES = {"Instagram": "Instagram", "TikTok": "TikTok", "Les deux": "Both"}
 SORTIES = {"Peu": "low", "Moyennement": "medium", "Beaucoup": "high"}
 
@@ -19,21 +18,18 @@ def charger_modele():
     return joblib.load(RACINE / "models/modele.joblib")
 
 
-st.set_page_config(page_title="Addiction aux réseaux sociaux", layout="centered")
+st.set_page_config(page_title="Es-tu accro aux réseaux sociaux ?", layout="centered")
 st.markdown("""<style>
-.block-container {max-width: 760px; padding-top: 3rem}
+.block-container {max-width: 720px; padding-top: 3rem}
 h1 {font-size: 1.9rem !important; font-weight: 700}
-.niveau {font-size: 2.6rem !important; font-weight: 700 !important; line-height: 1.1 !important; margin: 0 0 .4rem !important}
 .petit {color: #6b6b6b !important; font-size: .9rem !important; margin-bottom: .2rem !important}
-[data-testid="stMetricValue"] {font-size: 1.3rem !important}
+.niveau {font-size: 2.6rem !important; font-weight: 700 !important; line-height: 1.1 !important; margin: 0 0 1rem !important}
+.echelle {display: flex; gap: 6px}
+.echelle div {flex: 1; padding-top: 8px; border-top: 6px solid #e4e4e1; color: #9a9a9a; font-size: .85rem}
+.echelle div.on {border-color: #1f1f1f; color: #1f1f1f; font-weight: 600}
 </style>""", unsafe_allow_html=True)
 
 st.title("Es-tu accro aux réseaux sociaux ?")
-
-a, b, c = st.columns(3)
-age = a.number_input("Âge", 13, 19, 16)
-genre = b.selectbox("Genre", GENRES)
-plateforme = c.selectbox("Plateforme", PLATEFORMES)
 
 a, b, c = st.columns(3)
 reseaux = a.number_input("Réseaux sociaux (h/jour)", 1.0, 8.0, 4.5, 0.5, format="%.1f")
@@ -42,28 +38,27 @@ sommeil = c.number_input("Sommeil (h/nuit)", 4.0, 9.0, 6.5, 0.5, format="%.1f")
 
 a, b, c = st.columns(3)
 sport = a.number_input("Sport (h/jour)", 0.0, 2.0, 1.0, 0.5, format="%.1f")
-moyenne = b.number_input("Moyenne (sur 4)", 2.0, 4.0, 3.0, 0.1, format="%.1f")
-sorties = c.selectbox("Vie sociale hors ligne", SORTIES, index=1)
+plateforme = b.selectbox("Plateforme", PLATEFORMES)
+sorties = c.selectbox("Tu vois tes amis en vrai", SORTIES, index=1)
 
-profil = pd.DataFrame([{
-    "age": age,
+profils = pd.DataFrame([{
+    "age": 16,
     "daily_social_media_hours": reseaux,
     "sleep_hours": sommeil,
     "screen_time_before_sleep": ecran,
-    "CGPA": moyenne,
+    "CGPA": 3.0,
     "physical_activity": sport,
-    "gender": GENRES[genre],
+    "gender": genre,
     "platform_usage": PLATEFORMES[plateforme],
     "social_interaction_level": SORTIES[sorties],
-}])[NUM + CAT]
+} for genre in ("female", "male")])[NUM + CAT]
 
 modele = charger_modele()
-probas = dict(zip(modele.classes_, modele.predict_proba(profil)[0]))
-niveau = modele.predict(profil)[0]
+probas = pd.DataFrame(modele.predict_proba(profils), columns=modele.classes_).mean()
+niveau = probas.idxmax()
 
 st.divider()
-st.markdown('<p class="petit">Ton niveau d’addiction</p>', unsafe_allow_html=True)
+st.markdown('<p class="petit">Ton niveau</p>', unsafe_allow_html=True)
 st.markdown(f'<p class="niveau">{niveau.capitalize()}</p>', unsafe_allow_html=True)
-cols = st.columns(3)
-for col, c in zip(cols, CLASSES):
-    col.metric(c.capitalize(), f"{probas[c]:.0%}")
+cases = "".join(f'<div class="{"on" if c == niveau else ""}">{c.capitalize()}</div>' for c in CLASSES)
+st.markdown(f'<div class="echelle">{cases}</div>', unsafe_allow_html=True)
