@@ -28,8 +28,7 @@ h1 {font-size: 1.9rem !important; font-weight: 700}
 [data-testid="stMetricValue"] {font-size: 1.3rem !important}
 </style>""", unsafe_allow_html=True)
 
-st.title("Addiction aux réseaux sociaux")
-st.markdown('<p class="petit">Projet de machine learning, groupe 13</p>', unsafe_allow_html=True)
+st.title("Es-tu accro aux réseaux sociaux ?")
 
 a, b, c = st.columns(3)
 age = a.number_input("Âge", 13, 19, 16)
@@ -63,7 +62,7 @@ probas = dict(zip(modele.classes_, modele.predict_proba(profil)[0]))
 niveau = modele.predict(profil)[0]
 
 st.divider()
-st.markdown('<p class="petit">Niveau prédit</p>', unsafe_allow_html=True)
+st.markdown('<p class="petit">Ton niveau d'addiction</p>', unsafe_allow_html=True)
 st.markdown(f'<p class="niveau">{niveau.capitalize()}</p>', unsafe_allow_html=True)
 cols = st.columns(3)
 for col, c in zip(cols, CLASSES):
