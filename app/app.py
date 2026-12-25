@@ -6,63 +6,65 @@ import pandas as pd
 import streamlit as st
 
 RACINE = Path(__file__).resolve().parents[1]
-MODELE = RACINE / "models/modele.joblib"
 sys.path.insert(0, str(RACINE / "src"))
 from preparation import CAT, CLASSES, NUM
 
 GENRES = {"Femme": "female", "Homme": "male"}
 PLATEFORMES = {"Instagram": "Instagram", "TikTok": "TikTok", "Les deux": "Both"}
-INTERACTIONS = {"Faible": "low", "Moyen": "medium", "Élevé": "high"}
+SORTIES = {"Peu": "low", "Moyennement": "medium", "Beaucoup": "high"}
 
 
 @st.cache_resource
 def charger_modele():
-    return joblib.load(MODELE)
+    return joblib.load(RACINE / "models/modele.joblib")
 
 
-st.set_page_config(page_title="Addiction aux réseaux sociaux")
+st.set_page_config(page_title="Addiction aux réseaux sociaux", layout="centered")
+st.markdown("""<style>
+.block-container {max-width: 760px; padding-top: 3rem}
+h1 {font-size: 1.9rem !important; font-weight: 700}
+.niveau {font-size: 2.6rem !important; font-weight: 700 !important; line-height: 1.1 !important; margin: 0 0 .4rem !important}
+.petit {color: #6b6b6b !important; font-size: .9rem !important; margin-bottom: .2rem !important}
+[data-testid="stMetricValue"] {font-size: 1.3rem !important}
+</style>""", unsafe_allow_html=True)
+
 st.title("Addiction aux réseaux sociaux")
-st.write("Renseignez les habitudes d'un étudiant pour estimer son niveau d'addiction.")
-st.info("Projet pédagogique (groupe 13). Le score d'addiction du jeu de données semble calculé "
-        "par une formule : le résultat n'est pas un diagnostic médical.")
+st.markdown('<p class="petit">Projet de machine learning, groupe 13</p>', unsafe_allow_html=True)
 
-if not MODELE.exists():
-    st.error("Modèle introuvable. Lancez d'abord `python src/entrainer.py` depuis la racine du projet.")
-    st.stop()
+a, b, c = st.columns(3)
+age = a.number_input("Âge", 13, 19, 16)
+genre = b.selectbox("Genre", GENRES)
+plateforme = c.selectbox("Plateforme", PLATEFORMES)
 
-with st.form("profil"):
-    gauche, droite = st.columns(2)
-    with gauche:
-        age = st.slider("Âge (ans)", 13, 19, 16)
-        genre = st.selectbox("Genre", GENRES)
-        cgpa = st.slider("Moyenne générale (CGPA, de 2 à 4)", 2.0, 4.0, 3.0, 0.1,
-                         help="Moyenne générale, de 2 à 4 dans les données. Nous supposons une échelle "
-                              "américaine sur 4. Ce n'est pas une note sur 20.")
-        activite = st.slider("Activité physique (heures par jour)", 0.0, 2.0, 1.0, 0.1)
-        interaction = st.selectbox("Interactions sociales réelles (hors ligne)", INTERACTIONS, index=1)
-    with droite:
-        plateforme = st.selectbox("Plateforme utilisée", PLATEFORMES)
-        reseaux = st.slider("Réseaux sociaux (heures par jour)", 1.0, 8.0, 4.5, 0.1)
-        ecran = st.slider("Écran avant de dormir (heures)", 0.5, 3.0, 1.7, 0.1)
-        sommeil = st.slider("Sommeil (heures par nuit)", 4.0, 9.0, 6.5, 0.1)
-    valider = st.form_submit_button("Estimer le niveau", type="primary")
+a, b, c = st.columns(3)
+reseaux = a.number_input("Réseaux sociaux (h/jour)", 1.0, 8.0, 4.5, 0.5, format="%.1f")
+ecran = b.number_input("Écran avant de dormir (h)", 0.5, 3.0, 1.5, 0.5, format="%.1f")
+sommeil = c.number_input("Sommeil (h/nuit)", 4.0, 9.0, 6.5, 0.5, format="%.1f")
 
-if valider:
-    profil = pd.DataFrame([{
-        "age": age,
-        "daily_social_media_hours": reseaux,
-        "sleep_hours": sommeil,
-        "screen_time_before_sleep": ecran,
-        "CGPA": cgpa,
-        "physical_activity": activite,
-        "gender": GENRES[genre],
-        "platform_usage": PLATEFORMES[plateforme],
-        "social_interaction_level": INTERACTIONS[interaction],
-    }])[NUM + CAT]
-    modele = charger_modele()
-    probas = dict(zip(modele.classes_, modele.predict_proba(profil)[0]))
+a, b, c = st.columns(3)
+sport = a.number_input("Sport (h/jour)", 0.0, 2.0, 1.0, 0.5, format="%.1f")
+moyenne = b.number_input("Moyenne (sur 4)", 2.0, 4.0, 3.0, 0.1, format="%.1f")
+sorties = c.selectbox("Vie sociale hors ligne", SORTIES, index=1)
 
-    st.subheader(f"Niveau estimé : {modele.predict(profil)[0]}")
-    for classe in CLASSES:
-        st.progress(float(probas[classe]), text=f"{classe.capitalize()} : {probas[classe]:.0%}")
-    st.caption("Probabilités estimées par le modèle. Aucune donnée n'est enregistrée.")
+profil = pd.DataFrame([{
+    "age": age,
+    "daily_social_media_hours": reseaux,
+    "sleep_hours": sommeil,
+    "screen_time_before_sleep": ecran,
+    "CGPA": moyenne,
+    "physical_activity": sport,
+    "gender": GENRES[genre],
+    "platform_usage": PLATEFORMES[plateforme],
+    "social_interaction_level": SORTIES[sorties],
+}])[NUM + CAT]
+
+modele = charger_modele()
+probas = dict(zip(modele.classes_, modele.predict_proba(profil)[0]))
+niveau = modele.predict(profil)[0]
+
+st.divider()
+st.markdown('<p class="petit">Niveau prédit</p>', unsafe_allow_html=True)
+st.markdown(f'<p class="niveau">{niveau.capitalize()}</p>', unsafe_allow_html=True)
+cols = st.columns(3)
+for col, c in zip(cols, CLASSES):
+    col.metric(c.capitalize(), f"{probas[c]:.0%}")
