@@ -62,7 +62,7 @@ probas = dict(zip(modele.classes_, modele.predict_proba(profil)[0]))
 niveau = modele.predict(profil)[0]
 
 st.divider()
-st.markdown('<p class="petit">Ton niveau d'addiction</p>', unsafe_allow_html=True)
+st.markdown('<p class="petit">Ton niveau d’addiction</p>', unsafe_allow_html=True)
 st.markdown(f'<p class="niveau">{niveau.capitalize()}</p>', unsafe_allow_html=True)
 cols = st.columns(3)
 for col, c in zip(cols, CLASSES):
