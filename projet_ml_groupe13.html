@@ -7808,7 +7808,7 @@ a.anchor-link {
 <ul>
 <li><strong>Variable à prédire :</strong> le niveau d'addiction, en 3 classes : <em>faible</em>, <em>modéré</em>, <em>élevé</em>.</li>
 <li><strong>Type de tâche :</strong> classification supervisée multiclasse (3 classes ordonnées).</li>
-<li><strong>Construction de la cible :</strong> le fichier donne un score numérique. Nous le découpons ainsi : score ≤ 4 : faible ; 4 &lt; score ≤ 7 : modéré ; score &gt; 7 : élevé. Ces seuils sont notre choix, pas une norme médicale ; leur effet est testé dans la section 10.</li>
+<li><strong>Construction de la cible :</strong> le fichier donne un score numérique. Nous le découpons ainsi : score ≤ 4 : faible ; 4 &lt; score ≤ 7 : modéré ; score &gt; 7 : élevé. Ces seuils sont notre choix, pas une norme médicale. Leur effet est testé à la section 10.</li>
 </ul>
 </div>
 </div>
@@ -8264,8 +8264,8 @@ Insta         35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong> 1 ligne est entièrement vide, 8 autres lignes n'ont que le genre manquant, 3 lignes sont en double, et « Insta » et « Instagram » désignent la même plateforme.</p>
-<p><strong>Nettoyage simple :</strong> on retire la ligne vide et les doublons, et on fusionne les deux noms. Les 8 genres manquants sont gardés : ils seront remplis après la séparation entraînement / test.</p>
+<p>Il y a 1 ligne entièrement vide, 8 lignes où seul le genre manque, 3 doublons, et « Insta » et « Instagram » désignent la même plateforme.</p>
+<p>On retire la ligne vide et les doublons, et on fusionne les deux noms. Les 8 genres manquants sont gardés : on les remplira après la séparation entraînement / test.</p>
 </div>
 </div>
 </div>
@@ -8308,7 +8308,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Il reste 1199 étudiants. On construit maintenant la cible à partir du score.</p>
+<p>Il reste 1199 étudiants. On construit ensuite la cible à partir du score.</p>
 </div>
 </div>
 </div>
@@ -8351,8 +8351,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Analyse-exploratoire-(EDA)">3. Analyse exploratoire (EDA)<a class="anchor-link" href="#3.-Analyse-exploratoire-(EDA)">¶</a></h2><p>Cette partie sert à décrire les données. Les choix de modèles se feront plus loin, sur l'entraînement uniquement.</p>
-<h3 id="3.1-Analyse-univari%C3%A9e">3.1 Analyse univariée<a class="anchor-link" href="#3.1-Analyse-univari%C3%A9e">¶</a></h3>
+<h2 id="3.-Analyse-exploratoire-(EDA)">3. Analyse exploratoire (EDA)<a class="anchor-link" href="#3.-Analyse-exploratoire-(EDA)">¶</a></h2><h3 id="3.1-Analyse-univari%C3%A9e">3.1 Analyse univariée<a class="anchor-link" href="#3.1-Analyse-univari%C3%A9e">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8405,7 +8404,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> le score a une forme de cloche centrée vers 5,4, donc la plupart des étudiants sont entre les deux seuils.</p>
+<p>Le score a une forme de cloche centrée vers 5,4 : la plupart des étudiants se trouvent entre les deux seuils.</p>
 </div>
 </div>
 </div>
@@ -8449,7 +8448,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> les classes sont déséquilibrées (61,4 % de <em>modéré</em> contre 16,2 % d'<em>élevé</em>), donc l'exactitude seule serait trompeuse.</p>
+<p>Les classes sont déséquilibrées : 61,4 % de <em>modéré</em> contre 16,2 % d'<em>élevé</em>. L'exactitude seule serait trompeuse.</p>
 </div>
 </div>
 </div>
@@ -8502,7 +8501,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> les six variables sont réparties de façon presque uniforme sur tout leur intervalle, sans pic marqué, ce qui est inhabituel pour des habitudes réelles et fait penser à des données générées.</p>
+<p>Les six variables sont réparties presque uniformément sur tout leur intervalle, sans pic. C'est rare pour des habitudes réelles et cela fait penser à des données générées.</p>
 </div>
 </div>
 </div>
@@ -8546,7 +8545,7 @@ Genres encore manquants (traités plus tard) : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> les modalités de chaque variable ont des effectifs proches, donc aucune catégorie n'est trop rare pour être étudiée.</p>
+<p>Chaque modalité a un effectif proche des autres, aucune catégorie n'est trop rare.</p>
 <p><strong>Valeurs aberrantes</strong></p>
 </div>
 </div>
@@ -8611,7 +8610,7 @@ addiction_level             0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> la règle de l'écart interquartile ne trouve aucune valeur aberrante, donc on ne supprime aucune ligne.</p>
+<p>La règle de l'écart interquartile ne trouve aucune valeur aberrante. On ne supprime aucune ligne.</p>
 <h3 id="3.2-Analyse-bivari%C3%A9e-:-lien-avec-la-cible">3.2 Analyse bivariée : lien avec la cible<a class="anchor-link" href="#3.2-Analyse-bivari%C3%A9e-:-lien-avec-la-cible">¶</a></h3>
 </div>
 </div>
@@ -8728,7 +8727,7 @@ addiction_level             0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> le niveau d'addiction monte avec le temps sur les réseaux (médiane de 2,6 h à 6,5 h) et l'écran avant le coucher, baisse avec le sommeil (7,2 h à 5,7 h) et l'activité physique (1,2 h à 0,8 h), et ne varie presque pas avec l'âge et la moyenne générale.</p>
+<p>Le niveau d'addiction monte avec le temps sur les réseaux (médiane de 2,6 h à 6,5 h) et avec l'écran avant le coucher. Il baisse avec le sommeil (7,2 h à 5,7 h) et l'activité physique (1,2 h à 0,8 h). L'âge et la moyenne générale ne changent presque rien.</p>
 </div>
 </div>
 </div>
@@ -8841,7 +8840,7 @@ addiction_level             0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> le niveau élevé est surtout présent quand les interactions sociales réelles sont faibles (39 %, contre 0 % quand elles sont fortes) et chez ceux qui utilisent les deux plateformes (25 %), alors que le genre ne change presque rien.</p>
+<p>Le niveau élevé apparaît surtout quand les interactions sociales réelles sont faibles (39 %, contre 0 % quand elles sont fortes) et chez ceux qui utilisent les deux plateformes (25 %). Le genre ne change presque rien.</p>
 <h3 id="3.3-Analyse-multivari%C3%A9e">3.3 Analyse multivariée<a class="anchor-link" href="#3.3-Analyse-multivari%C3%A9e">¶</a></h3>
 </div>
 </div>
@@ -8898,8 +8897,8 @@ addiction_level             0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> le temps sur les réseaux est la variable la plus corrélée au score (0,57), et aucune variable explicative n'est redondante avec une autre (corrélation maximale de 0,08).</p>
-<h2 id="4.-Pr%C3%A9paration">4. Préparation<a class="anchor-link" href="#4.-Pr%C3%A9paration">¶</a></h2><h3 id="4.1-S%C3%A9paration-entra%C3%AEnement-/-test">4.1 Séparation entraînement / test<a class="anchor-link" href="#4.1-S%C3%A9paration-entra%C3%AEnement-/-test">¶</a></h3><p>On garde 80 % des lignes pour l'entraînement et 20 % pour le test. L'option <code>stratify</code> conserve les mêmes proportions de classes. On sépare avant de remplir et de mettre à l'échelle, pour que le test reste vraiment inconnu.</p>
+<p>Le temps sur les réseaux est la variable la plus liée au score (0,57). Aucune variable explicative n'est redondante avec une autre : la plus forte corrélation entre elles est de 0,08.</p>
+<h2 id="4.-Pr%C3%A9paration">4. Préparation<a class="anchor-link" href="#4.-Pr%C3%A9paration">¶</a></h2><h3 id="4.1-S%C3%A9paration-entra%C3%AEnement-/-test">4.1 Séparation entraînement / test<a class="anchor-link" href="#4.1-S%C3%A9paration-entra%C3%AEnement-/-test">¶</a></h3><p>80 % des lignes servent à l'entraînement et 20 % au test, avec <code>stratify</code> pour garder les mêmes proportions de classes. On sépare avant de remplir les valeurs manquantes et de mettre à l'échelle, pour que le test reste inconnu du modèle.</p>
 </div>
 </div>
 </div>
@@ -9000,10 +8999,10 @@ Genres manquants : entraînement 8 | test 0
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="4.2-Valeurs-manquantes,-encodage-et-mise-%C3%A0-l'%C3%A9chelle">4.2 Valeurs manquantes, encodage et mise à l'échelle<a class="anchor-link" href="#4.2-Valeurs-manquantes,-encodage-et-mise-%C3%A0-l'%C3%A9chelle">¶</a></h3><ul>
-<li><strong>Numériques :</strong> médiane si une valeur manque, puis <code>StandardScaler</code> (moyenne 0, écart-type 1).</li>
-<li><strong>Catégories :</strong> modalité la plus fréquente si une valeur manque, puis <code>OneHotEncoder</code> (une colonne 0/1 par modalité).</li>
+<li>Numériques : médiane si une valeur manque, puis <code>StandardScaler</code>.</li>
+<li>Catégories : modalité la plus fréquente si une valeur manque, puis <code>OneHotEncoder</code>.</li>
 </ul>
-<p>Tout est placé dans un <code>Pipeline</code> : ces calculs sont appris sur l'entraînement seulement, y compris à chaque étape de la validation croisée.</p>
+<p>Le tout est dans un <code>Pipeline</code>, appris sur l'entraînement seulement, y compris à chaque pli de la validation croisée.</p>
 </div>
 </div>
 </div>
@@ -9052,13 +9051,13 @@ Genres manquants : entraînement 8 | test 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Feature-engineering">5. Feature engineering<a class="anchor-link" href="#5.-Feature-engineering">¶</a></h2><p><strong>Variables créées :</strong></p>
+<h2 id="5.-Feature-engineering">5. Feature engineering<a class="anchor-link" href="#5.-Feature-engineering">¶</a></h2><p>Variables créées :</p>
 <ul>
 <li><code>ratio_ecran_sommeil</code> : heures sur les réseaux divisées par heures de sommeil ;</li>
-<li><code>deficit_sommeil</code> : heures de sommeil manquantes par rapport à 8 h (repère choisi par nous) ;</li>
+<li><code>deficit_sommeil</code> : heures de sommeil manquantes par rapport à 8 h ;</li>
 <li><code>deux_plateformes</code> : 1 si l'étudiant utilise Instagram et TikTok, sinon 0.</li>
 </ul>
-<p><strong>Variable retirée :</strong> <code>addiction_level</code>. Ce score définit directement les classes et on ne le connaîtrait pas au moment de prédire. Le garder serait une fuite de données.</p>
+<p>Variable retirée : <code>addiction_level</code>. C'est le score qui définit les classes et on ne le connaît pas au moment de prédire. Le garder serait une fuite de données.</p>
 </div>
 </div>
 </div>
@@ -9159,8 +9158,8 @@ Genres manquants : entraînement 8 | test 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong> ces variables répètent en partie l'information existante. <code>deficit_sommeil</code> est presque l'opposé du sommeil (-0,99), le ratio suit le temps sur les réseaux (0,87), et <code>deux_plateformes</code> est identique à la colonne « Both » de l'encodage. Leur utilité réelle est mesurée dans les sections 7 et 8.</p>
-<h2 id="6.-R%C3%A9duction-de-dimension-(ACP)">6. Réduction de dimension (ACP)<a class="anchor-link" href="#6.-R%C3%A9duction-de-dimension-(ACP)">¶</a></h2><p>Avec 17 colonnes, l'ACP n'est pas indispensable pour les modèles. On l'utilise seulement pour visualiser les étudiants en 2D.</p>
+<p>Ces variables répètent en partie l'information existante : <code>deficit_sommeil</code> est presque l'inverse du sommeil (-0,99), le ratio suit le temps sur les réseaux (0,87), et <code>deux_plateformes</code> est la même chose que la colonne « Both » de l'encodage. On mesure leur effet réel aux sections 7 et 8.</p>
+<h2 id="6.-R%C3%A9duction-de-dimension-(ACP)">6. Réduction de dimension (ACP)<a class="anchor-link" href="#6.-R%C3%A9duction-de-dimension-(ACP)">¶</a></h2><p>Avec 17 colonnes, l'ACP n'est pas nécessaire pour les modèles. On l'utilise seulement pour voir les étudiants en 2D.</p>
 </div>
 </div>
 </div>
@@ -9221,7 +9220,7 @@ Nombre d'axes pour atteindre 90 % : 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> les deux premiers axes ne gardent que 36,7 % de la variance et il faut 8 axes pour dépasser 90 %, donc un résumé en 2D perd beaucoup d'information.</p>
+<p>Les deux premiers axes gardent 36,7 % de la variance et il faut 8 axes pour dépasser 90 %. Un résumé en 2D perd beaucoup d'information.</p>
 </div>
 </div>
 </div>
@@ -9284,15 +9283,15 @@ daily_social_media_hours    0.33
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> on voit une tendance (plus de <em>faible</em> à gauche, plus d'<em>élevé</em> à droite, l'axe 1 opposant sommeil et temps d'écran), mais les classes se mélangent, donc deux axes ne suffisent pas et les modèles garderont toutes les variables.</p>
+<p>On voit une tendance : plus de <em>faible</em> à gauche, plus d'<em>élevé</em> à droite, l'axe 1 opposant le sommeil au temps d'écran. Mais les classes se mélangent, donc les modèles garderont toutes les variables.</p>
 <h2 id="7.-Mod%C3%A8les">7. Modèles<a class="anchor-link" href="#7.-Mod%C3%A8les">¶</a></h2><ul>
-<li><strong>Référence :</strong> <code>DummyClassifier</code>, qui prédit toujours la classe la plus fréquente.</li>
-<li><strong>Régression logistique :</strong> sépare les classes par des frontières linéaires.</li>
-<li><strong>KNN :</strong> vote des voisins les plus proches.</li>
-<li><strong>Arbre de décision :</strong> suite de questions simples.</li>
-<li><strong>Forêt aléatoire :</strong> vote de nombreux arbres.</li>
+<li>Référence : <code>DummyClassifier</code>, qui prédit toujours la classe la plus fréquente.</li>
+<li>Régression logistique</li>
+<li>KNN</li>
+<li>Arbre de décision</li>
+<li>Forêt aléatoire</li>
 </ul>
-<p>On compare avec le <strong>F1 macro</strong> en validation croisée à 5 plis sur l'entraînement, avec puis sans les variables créées.</p>
+<p>On les compare avec le F1 macro en validation croisée à 5 plis sur l'entraînement, avec et sans les variables créées.</p>
 </div>
 </div>
 </div>
@@ -9416,12 +9415,9 @@ daily_social_media_hours    0.33
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong></p>
-<ul>
-<li>Tous les modèles dépassent largement la référence (0,254). La régression logistique est déjà la meilleure (0,944).</li>
-<li>Les variables créées aident un peu l'arbre (+0,033) et la forêt (+0,016), mais pas la régression logistique (-0,008) ni le KNN (-0,004). Ces écarts sont du même ordre que les variations entre plis (0,015 à 0,027), donc à prendre avec prudence.</li>
-</ul>
-<h2 id="8.-Optimisation">8. Optimisation<a class="anchor-link" href="#8.-Optimisation">¶</a></h2><p><code>GridSearchCV</code> essaie chaque réglage de la grille en validation croisée à 5 plis, toujours sur l'entraînement.</p>
+<p>Tous les modèles font bien mieux que la référence (0,254), et la régression logistique est déjà la meilleure (0,944).</p>
+<p>Les variables créées aident un peu l'arbre (+0,033) et la forêt (+0,016), mais pas la régression logistique (-0,008) ni le KNN (-0,004). Ces écarts sont du même ordre que la variation entre plis (0,015 à 0,027).</p>
+<h2 id="8.-Optimisation">8. Optimisation<a class="anchor-link" href="#8.-Optimisation">¶</a></h2><p><code>GridSearchCV</code> teste chaque réglage de la grille en validation croisée à 5 plis, sur l'entraînement.</p>
 </div>
 </div>
 </div>
@@ -9517,11 +9513,10 @@ Régression logistique réglée SANS les nouvelles variables : F1 CV = 0.988 (C 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong></p>
 <ul>
-<li>La régression logistique progresse nettement avec C (0,863 pour C = 0,1 et 0,983 pour C = 1000). Entre 100 et 1000 le gain est presque nul, donc nous nous arrêtons là, même si 1000 est le bord de la grille.</li>
+<li>La régression logistique progresse nettement avec C : 0,863 pour C = 0,1 et 0,983 pour C = 1000. Entre 100 et 1000 le gain est presque nul, on s'arrête là même si 1000 est au bord de la grille.</li>
 <li>Le réglage change peu les autres modèles.</li>
-<li>Sans les variables créées, la régression logistique réglée obtient 0,988, soit un peu mieux que 0,983. Nos nouvelles variables n'apportent donc aucun gain au meilleur modèle. On les garde pour comparer tous les modèles avec la même préparation, car l'écart est très faible, mais un modèle plus simple sans elles serait tout aussi bon.</li>
+<li>Sans les variables créées, la régression logistique réglée obtient 0,988, un peu mieux que 0,983. Nos variables n'apportent rien au meilleur modèle. On les garde pour que tous les modèles aient la même préparation, l'écart étant très faible.</li>
 </ul>
 <p>Le modèle final est choisi sur la validation croisée, pas sur le test.</p>
 </div>
@@ -9563,7 +9558,7 @@ Régression logistique réglée SANS les nouvelles variables : F1 CV = 0.988 (C 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.-%C3%89valuation">9. Évaluation<a class="anchor-link" href="#9.-%C3%89valuation">¶</a></h2><p>Métrique principale : le F1 macro. Le F1 combine précision et rappel. La version macro donne le même poids aux 3 classes, ce qui est adapté à des classes déséquilibrées. L'exactitude est donnée en complément.</p>
+<h2 id="9.-%C3%89valuation">9. Évaluation<a class="anchor-link" href="#9.-%C3%89valuation">¶</a></h2><p>Métrique principale : le F1 macro. Il combine précision et rappel, et donne le même poids aux 3 classes, ce qui convient à des classes déséquilibrées. L'exactitude est donnée en plus.</p>
 </div>
 </div>
 </div>
@@ -9688,7 +9683,7 @@ Régression logistique réglée SANS les nouvelles variables : F1 CV = 0.988 (C 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Lecture :</strong> la référence atteint 61,2 % d'exactitude sans rien apprendre, mais son F1 macro n'est que de 0,253. C'est pourquoi l'exactitude seule ne suffit pas. La régression logistique est la meilleure sur la validation croisée, et le test le confirme (0,990).</p>
+<p>La référence atteint 61,2 % d'exactitude sans rien apprendre, mais son F1 macro n'est que de 0,253 : c'est pour ça qu'on ne regarde pas l'exactitude seule. La régression logistique est la meilleure en validation croisée, et le test le confirme (0,990).</p>
 </div>
 </div>
 </div>
@@ -9735,8 +9730,8 @@ Régression logistique réglée SANS les nouvelles variables : F1 CV = 0.988 (C 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> le KNN (écart 0,261) et la forêt (0,153) ont un F1 de 1,000 à l'entraînement mais bien plus bas au test, donc ils surapprennent ; l'arbre surapprend peu (0,055) et la régression logistique presque pas (0,009).</p>
-<p>Pour le KNN, le score de 1,000 à l'entraînement est automatique, car chaque point est son propre voisin (distance 0) ; c'est surtout son F1 test de 0,739 qui montre ses limites.</p>
+<p>Le KNN (écart de 0,261) et la forêt (0,153) ont un F1 de 1,000 à l'entraînement mais bien plus bas au test : ils surapprennent. L'arbre surapprend peu (0,055) et la régression logistique presque pas (0,009).</p>
+<p>Pour le KNN, le 1,000 à l'entraînement est normal, chaque point étant son propre voisin. C'est son F1 test de 0,739 qui compte.</p>
 </div>
 </div>
 </div>
@@ -9796,8 +9791,8 @@ weighted avg      0.992     0.992     0.992       240
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> seuls 2 étudiants sur 240 sont mal classés, tous deux de niveau réel <em>modéré</em>, et le modèle ne confond jamais <em>faible</em> et <em>élevé</em>.</p>
-<h2 id="10.-Interpr%C3%A9tation">10. Interprétation<a class="anchor-link" href="#10.-Interpr%C3%A9tation">¶</a></h2><h3 id="10.1-Variables-les-plus-importantes">10.1 Variables les plus importantes<a class="anchor-link" href="#10.1-Variables-les-plus-importantes">¶</a></h3><p>On mélange une colonne d'origine à la fois et on mesure la baisse du F1 : plus il baisse, plus la variable compte pour le modèle.</p>
+<p>Seuls 2 étudiants sur 240 sont mal classés, tous les deux de niveau réel <em>modéré</em>. Le modèle ne confond jamais <em>faible</em> et <em>élevé</em>.</p>
+<h2 id="10.-Interpr%C3%A9tation">10. Interprétation<a class="anchor-link" href="#10.-Interpr%C3%A9tation">¶</a></h2><h3 id="10.1-Variables-les-plus-importantes">10.1 Variables les plus importantes<a class="anchor-link" href="#10.1-Variables-les-plus-importantes">¶</a></h3><p>On mélange une colonne à la fois et on mesure la baisse du F1 : plus il baisse, plus la variable compte pour le modèle.</p>
 </div>
 </div>
 </div>
@@ -9843,8 +9838,8 @@ weighted avg      0.992     0.992     0.992       240
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Conclusion :</strong> les interactions sociales (0,457) et le temps sur les réseaux (0,382) comptent le plus, puis le sommeil, l'activité physique, la plateforme et l'écran avant le coucher, tandis que la moyenne générale, l'âge et le genre sont presque inutiles.</p>
-<p>Cela décrit ce que le modèle utilise. Ce n'est pas une preuve de cause à effet.</p>
+<p>Les interactions sociales (0,457) et le temps sur les réseaux (0,382) comptent le plus, puis le sommeil, l'activité physique, la plateforme et l'écran avant le coucher. La moyenne générale, l'âge et le genre ne servent presque pas.</p>
+<p>Cela montre ce que le modèle utilise, pas une relation de cause à effet.</p>
 <h3 id="10.2-Exemples-d'erreurs">10.2 Exemples d'erreurs<a class="anchor-link" href="#10.2-Exemples-d'erreurs">¶</a></h3>
 </div>
 </div>
@@ -9986,7 +9981,7 @@ Confusion directe faible / élevé : False
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong> toutes les erreurs concernent des étudiants situés à 0,1 point ou moins d'un seuil. Par exemple, l'étudiant 8 a un score de 4,1 (<em>modéré</em>) et il est prédit <em>faible</em>. Ce sont des cas limites, pas de grosses erreurs.</p>
+<p>Toutes les erreurs concernent des étudiants à 0,1 point ou moins d'un seuil. Par exemple, l'étudiant 8 a un score de 4,1 (<em>modéré</em>) et il est prédit <em>faible</em>. Ce sont des cas limites.</p>
 <h3 id="10.3-Pourquoi-le-score-est-il-si-%C3%A9lev%C3%A9-?">10.3 Pourquoi le score est-il si élevé ?<a class="anchor-link" href="#10.3-Pourquoi-le-score-est-il-si-%C3%A9lev%C3%A9-?">¶</a></h3><p>Un résultat proche de 99 % est suspect. On vérifie si le score d'addiction peut être recalculé par une simple régression linéaire sur les colonnes d'origine.</p>
 </div>
 </div>
@@ -10113,14 +10108,14 @@ Constante : 6.398
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong> la régression retrouve le score avec une erreur maximale de 0,048, c'est-à-dire l'arrondi à une décimale. En appliquant nos seuils à ce score recalculé puis arrondi, on retrouve même la bonne classe pour 100 % du test. Le score semble donc être calculé par une formule à partir des autres colonnes. Dans cette formule :</p>
+<p>La régression retrouve le score avec une erreur maximale de 0,048, soit l'arrondi à une décimale. En appliquant nos seuils à ce score recalculé et arrondi, on retrouve la bonne classe pour 100 % du test. Le score est donc très probablement calculé par une formule à partir des autres colonnes :</p>
 <ul>
-<li>chaque heure sur les réseaux ajoute environ 0,45 point, et chaque heure de sommeil en retire environ 0,33 ;</li>
+<li>chaque heure sur les réseaux ajoute environ 0,45 point, chaque heure de sommeil en retire environ 0,33 ;</li>
 <li>des interactions sociales fortes retirent environ 2,67 points par rapport à des interactions faibles ;</li>
 <li>l'âge, le genre et la moyenne générale ont un coefficient presque nul.</li>
 </ul>
-<p>Notre modèle a donc surtout retrouvé cette formule. Ses 99 % ne montrent pas que l'addiction réelle est aussi facile à prédire. Cela explique aussi pourquoi un modèle linéaire bat ici la forêt aléatoire.</p>
-<h3 id="10.4-Sensibilit%C3%A9-aux-seuils">10.4 Sensibilité aux seuils<a class="anchor-link" href="#10.4-Sensibilit%C3%A9-aux-seuils">¶</a></h3><p>Les seuils 4 et 7 sont notre choix. On refait la validation croisée avec d'autres seuils, avec le même modèle et sur l'entraînement.</p>
+<p>Notre modèle a surtout retrouvé cette formule. Ses 99 % ne veulent pas dire que l'addiction réelle est aussi facile à prédire. C'est aussi pour ça qu'un modèle linéaire bat ici la forêt aléatoire.</p>
+<h3 id="10.4-Sensibilit%C3%A9-aux-seuils">10.4 Sensibilité aux seuils<a class="anchor-link" href="#10.4-Sensibilit%C3%A9-aux-seuils">¶</a></h3><p>Les seuils 4 et 7 sont notre choix. On refait la validation croisée avec d'autres seuils, même modèle, sur l'entraînement.</p>
 </div>
 </div>
 </div>
@@ -10240,17 +10235,17 @@ Constante : 6.398
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Constat :</strong> le F1 reste entre 0,977 et 0,989 quels que soient les seuils testés. La performance dépend donc très peu de notre découpage. En revanche, la part d'étudiants dits « élevés » en dépend beaucoup (de 9 % à 36 %).</p>
-<h2 id="11.-Conclusion">11. Conclusion<a class="anchor-link" href="#11.-Conclusion">¶</a></h2><p><strong>Réponse à la question :</strong> oui, dans ce jeu de données, on peut prédire le niveau d'addiction à partir des habitudes. La régression logistique obtient un F1 macro de 0,990 et une exactitude de 99,2 % sur le test, contre 0,253 et 61,2 % pour la référence. Les variables qui comptent le plus sont les interactions sociales réelles et le temps passé sur les réseaux.</p>
-<p><strong>Limites :</strong></p>
+<p>Le F1 reste entre 0,977 et 0,989 quels que soient les seuils. La performance dépend peu du découpage, mais la part d'étudiants classés « élevé » change beaucoup (de 9 % à 36 %).</p>
+<h2 id="11.-Conclusion">11. Conclusion<a class="anchor-link" href="#11.-Conclusion">¶</a></h2><p>Oui, dans ce jeu de données, on peut prédire le niveau d'addiction à partir des habitudes. La régression logistique obtient un F1 macro de 0,990 et une exactitude de 99,2 % sur le test, contre 0,253 et 61,2 % pour la référence. Les variables qui comptent le plus sont les interactions sociales réelles et le temps passé sur les réseaux.</p>
+<p>Limites :</p>
 <ul>
-<li>Le score suit une formule presque exacte : le résultat ne dit rien de fiable sur la prédiction de l'addiction dans la vie réelle.</li>
-<li>La méthode de collecte n'est pas indiquée, et les distributions presque uniformes font penser à des données générées.</li>
-<li>Les seuils 4 et 7 sont choisis par nous, sans validation médicale.</li>
-<li>Les liens observés ne sont pas des causes.</li>
-<li>Les âges vont de 13 à 19 ans : on ne peut pas généraliser à d'autres âges.</li>
+<li>le score suit une formule presque exacte, donc le résultat ne dit rien de fiable sur l'addiction dans la vie réelle ;</li>
+<li>la méthode de collecte n'est pas indiquée, et les distributions presque uniformes font penser à des données générées ;</li>
+<li>les seuils 4 et 7 sont notre choix, sans validation médicale ;</li>
+<li>les liens observés ne sont pas des causes ;</li>
+<li>les âges vont de 13 à 19 ans, on ne peut pas généraliser au-delà.</li>
 </ul>
-<p><strong>Améliorations possibles :</strong></p>
+<p>Pistes d'amélioration :</p>
 <ul>
 <li>utiliser de vraies réponses d'étudiants, avec un questionnaire d'addiction validé ;</li>
 <li>retirer les variables créées, qui n'apportent rien au meilleur modèle ;</li>
